@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles &amp; Research Notes — Abhay Thakur</title>
+  <meta name="description" content="Finance, technical analysis, valuation, and market research articles by Abhay Thakur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b10;
+      --bg-elevated: #0c121a;
+      --bg-card: rgba(12, 18, 26, 0.78);
+      --bg-card-hover: rgba(16, 25, 36, 0.94);
+      --header-bg: rgba(7, 11, 16, 0.9);
+      --accent: #00d09c;
+      --accent-secondary: #10b981;
+      --accent-soft: rgba(0, 208, 156, 0.12);
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.14);
+      --accent-rose: #f23645;
+      --accent-gradient: linear-gradient(135deg, #00d09c 0%, #059669 100%);
+      --text: #eef2f6;
+      --text-muted: #94a3b8;
+      --text-dark: #64748b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --border-hover: rgba(0, 208, 156, 0.5);
+      --grid-line: rgba(148, 163, 184, 0.05);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'DM Mono', ui-monospace, monospace;
+    }
+
+    html.light {
+      --bg: #f6f1e7;
+      --bg-elevated: #eee7d9;
+      --bg-card: rgba(255, 253, 249, 0.9);
+      --bg-card-hover: #ffffff;
+      --header-bg: rgba(246, 241, 231, 0.92);
+      --accent: #047857;
+      --accent-secondary: #065f46;
+      --accent-soft: rgba(4, 120, 87, 0.1);
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.11);
+      --accent-rose: #be123c;
+      --accent-gradient: linear-gradient(135deg, #047857 0%, #065f46 100%);
+      --text: #16202a;
+      --text-muted: #475569;
+      --text-dark: #64748b;
+      --border: rgba(22, 32, 42, 0.12);
+      --border-strong: rgba(22, 32, 42, 0.22);
+      --border-hover: rgba(4, 120, 87, 0.5);
+      --grid-line: rgba(22, 32, 42, 0.05);
+      --shadow: 0 24px 60px rgba(22, 32, 42, 0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .brand-accent { color: var(--accent); font-weight: 700; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hover);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+    .nav-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+      background: var(--bg-card-hover);
+    }
+    .nav-pill.primary {
+      background: var(--accent-soft);
+      border-color: var(--border-hover);
+      color: var(--accent);
+    }
+
+    /* Main layout */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+      line-height: 1.08;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .page-title span { color: var(--accent); }
+    .page-subtitle {
+      max-width: 680px;
+      color: var(--text-muted);
+      font-size: 1.03rem;
+      margin: 0 0 32px;
+    }
+
+    /* Controls */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-pill {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.18s ease;
+    }
+    .filter-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+    .filter-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--border-hover);
+      color: var(--accent);
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--text-dark); }
+
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Cards grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow);
+    }
+    .card-cover {
+      width: 100%;
+      height: 176px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .card-cover-placeholder {
+      width: 100%;
+      height: 176px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-elevated));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-hover);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.type-pdf, .badge.type-gdrive {
+      border-color: rgba(245, 185, 66, 0.35);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+    .badge.type-linkedin, .badge.type-substack, .badge.type-external {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+    .card-date {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dark);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--text);
+    }
+    .card-summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 24px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    /* Reader Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(3, 6, 10, 0.84);
+      backdrop-filter: blur(8px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      position: relative;
+      width: min(940px, 100%);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .reader-progress {
+      height: 3px;
+      width: 0%;
+      background: var(--accent-gradient);
+      transition: width 0.08s linear;
+    }
+    .modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--header-bg);
+    }
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .icon-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: all 0.18s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--accent);
+    }
+    .modal-scroll {
+      overflow-y: auto;
+      padding: 28px clamp(20px, 4vw, 44px) 44px;
+    }
+    .reader-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      line-height: 1.2;
+      margin: 12px 0 12px;
+      color: var(--text);
+    }
+    .reader-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .source-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hover);
+      background: var(--accent-soft);
+    }
+    .source-banner-text {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent-gradient);
+      color: #031510;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    html.light .btn-primary { color: #ffffff; }
+    .embed-frame {
+      width: 100%;
+      height: 68vh;
+      min-height: 420px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    /* Article prose styling */
+    .article-prose {
+      font-size: 1.02rem;
+      line-height: 1.78;
+      color: var(--text);
+      max-width: 74ch;
+      margin: 0 auto;
+    }
+    .article-prose h2, .article-prose h3, .article-prose h4 {
+      font-family: var(--font-display);
+      color: var(--text);
+      margin: 2em 0 0.7em;
+      line-height: 1.28;
+    }
+    .article-prose h3 {
+      font-size: 1.38rem;
+      padding-left: 12px;
+      border-left: 3px solid var(--accent);
+    }
+    .article-prose p { margin: 0 0 1.1em; color: var(--text-muted); }
+    .article-prose strong { color: var(--text); }
+    .article-prose em { color: var(--gold); font-style: italic; }
+    .article-prose a { color: var(--accent); text-decoration: underline; }
+    .article-prose figure {
+      margin: 1.4em 0 1.6em;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .article-prose figure img {
+      margin: 0 auto;
+      border-radius: 6px;
+      max-height: 520px;
+      object-fit: contain;
+    }
+    .article-prose figcaption {
+      margin-top: 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-dark);
+      letter-spacing: 0.04em;
+    }
+    .article-prose blockquote {
+      margin: 1.4em 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--gold);
+      background: var(--gold-soft);
+      border-radius: 0 8px 8px 0;
+      color: var(--text);
+    }
+    .article-prose ul, .article-prose ol {
+      padding-left: 1.4em;
+      color: var(--text-muted);
+      margin-bottom: 1.2em;
+    }
+    .article-prose li { margin-bottom: 0.45em; }
+
+    /* Builder Modal */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+    .field textarea {
+      min-height: 110px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+    .json-output {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .helper-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-dark);
+      letter-spacing: 0.06em;
+    }
+    footer a { color: var(--accent); }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 0 14px; height: auto; min-height: 60px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+      .container { padding: 36px 16px 72px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .modal-backdrop { padding: 8px; }
+      .modal-scroll { padding: 20px 16px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand">
+        <span><span class="brand-accent">AT</span> // ABHAY.IN</span>
+        <span class="status-pill"><span class="status-dot"></span>RESEARCH DESK</span>
+      </a>
+      <div class="topbar-actions">
+        <a href="./index.html" class="nav-pill">← Portfolio</a>
+        <button type="button" class="nav-pill primary" id="openBuilderBtn">+ Add Article</button>
+        <button type="button" class="nav-pill" id="themeToggle" aria-label="Toggle color theme">☀ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-eyebrow">● 04.5 / PUBLICATIONS · ARTICLES &amp; RESEARCH NOTES</div>
+    <h1 class="page-title">Articles &amp; <span>Market Notes.</span></h1>
+    <p class="page-subtitle">
+      Published articles, technical analysis guides, valuation notes, PDF reports, and curated posts from Google Drive, LinkedIn, and Substack — readable directly inside the portfolio.
+    </p>
+
+    <section class="controls-bar" aria-label="Filter and search articles">
+      <div class="filter-row" id="categoryFilters"></div>
+      <div class="search-wrap">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search articles, topics, or tags..." aria-label="Search articles" />
+      </div>
+    </section>
+
+    <div class="meta-strip">
+      <span id="resultsCount">Loading articles...</span>
+      <span>Click any card to open the full reader</span>
+    </div>
+
+    <section class="articles-grid" id="articlesGrid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    © 2026 Abhay Thakur · <a href="./index.html">Back to Main Portfolio</a> · Manage entries in <a href="https://github.com/abhayexplorer/abhayexplorer.github.io/edit/main/articles.json" target="_blank" rel="noopener noreferrer">articles.json</a>
+  </footer>
+
+  <!-- Full In-Site Article Reader Modal -->
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal-panel">
+      <div class="reader-progress" id="readerProgress"></div>
+      <div class="modal-topbar">
+        <span class="badge" id="readerBadge">ARTICLE</span>
+        <div class="modal-actions">
+          <button type="button" class="icon-btn" id="copyLinkBtn">Copy Link</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="icon-btn" id="openSourceTopBtn" style="display:none;">Open Source ↗</a>
+          <button type="button" class="icon-btn" id="closeReaderBtn" aria-label="Close reader">Esc / Close ✕</button>
+        </div>
+      </div>
+      <div class="modal-scroll" id="readerScroll">
+        <div class="article-prose" id="readerHeaderWrap">
+          <h2 class="reader-title" id="readerTitle"></h2>
+          <div class="reader-meta" id="readerMeta"></div>
+          <div id="readerSourceSlot"></div>
+          <div id="readerContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Upload Article JSON Builder Modal -->
+  <div class="modal-backdrop" id="builderModal" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+    <div class="modal-panel" style="max-width:760px;">
+      <div class="modal-topbar">
+        <span class="badge">PUBLISH HELPER</span>
+        <button type="button" class="icon-btn" id="closeBuilderBtn">Close ✕</button>
+      </div>
+      <div class="modal-scroll">
+        <h2 class="reader-title" id="builderTitle" style="margin-top:0;">Add a New Article Entry</h2>
+        <div class="helper-note">
+          Because GitHub Pages is static hosting, fill in the details below to generate a ready-to-paste entry for <strong>articles.json</strong> (you can upload PDFs to a <code>pdfs/</code> folder in your repo and link them as <code>./pdfs/your-file.pdf</code>, or paste a Google Drive / LinkedIn / Substack link).
+        </div>
+        <div class="builder-grid">
+          <div class="field">
+            <label for="bTitle">Article Title</label>
+            <input id="bTitle" type="text" placeholder="e.g. DCF Valuation Walkthrough" />
+          </div>
+          <div class="field">
+            <label for="bCategory">Category</label>
+            <input id="bCategory" type="text" value="TECHNICAL ANALYSIS" placeholder="e.g. VALUATION & IB" />
+          </div>
+          <div class="field">
+            <label for="bType">Source Type</label>
+            <select id="bType">
+              <option value="article">In-Site Article (HTML)</option>
+              <option value="pdf">PDF Report (embedded viewer)</option>
+              <option value="gdrive">Google Drive PDF / Doc (embedded preview)</option>
+              <option value="linkedin">LinkedIn Article / Post</option>
+              <option value="substack">Substack Post</option>
+              <option value="external">External Link</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bDate">Date</label>
+            <input id="bDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="bReadTime">Read Time</label>
+            <input id="bReadTime" type="text" value="5 min read" />
+          </div>
+          <div class="field">
+            <label for="bTags">Tags (comma-separated)</label>
+            <input id="bTags" type="text" placeholder="Equity, DCF, Markets" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="bSourceUrl">Source URL (PDF path, Google Drive, LinkedIn, or Substack link)</label>
+          <input id="bSourceUrl" type="url" placeholder="https://drive.google.com/file/d/.../view or ./pdfs/report.pdf" />
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="bSummary">Short Summary</label>
+          <input id="bSummary" type="text" placeholder="1-2 sentence overview shown on the article card." />
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="bContent">Article Content (HTML or plain paragraphs — optional for PDF/Drive/links)</label>
+          <textarea id="bContent" placeholder="<p>Paste your article HTML or text here...</p>"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="btn-primary" id="generateJsonBtn">Generate JSON Entry</button>
+          <button type="button" class="icon-btn" id="copyJsonBtn">Copy JSON</button>
+          <a href="https://github.com/abhayexplorer/abhayexplorer.github.io/edit/main/articles.json" target="_blank" rel="noopener noreferrer" class="icon-btn">Open articles.json on GitHub ↗</a>
+        </div>
+        <pre class="json-output" id="jsonOutput" style="display:none;"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEME_KEY = 'abhay_portfolio_theme';
+    const rootEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+
+    function applyTheme(mode) {
+      const isLight = mode === 'light';
+      rootEl.classList.toggle('light', isLight);
+      themeToggle.textContent = isLight ? '☾ Dark' : '☀ Light';
+    }
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+    themeToggle.addEventListener('click', () => {
+      const next = rootEl.classList.contains('light') ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    });
+
+    const TYPE_LABELS = {
+      article: 'ARTICLE',
+      pdf: 'PDF REPORT',
+      gdrive: 'GOOGLE DRIVE',
+      linkedin: 'LINKEDIN',
+      substack: 'SUBSTACK',
+      external: 'EXTERNAL'
+    };
+
+    let allArticles = [];
+    let activeCategory = 'ALL';
+    let searchQuery = '';
+    let activeArticle = null;
+
+    const categoryFilters = document.getElementById('categoryFilters');
+    const articlesGrid = document.getElementById('articlesGrid');
+    const resultsCount = document.getElementById('resultsCount');
+    const searchInput = document.getElementById('searchInput');
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function toEmbedUrl(article) {
+      const raw = (article.sourceUrl || '').trim();
+      if (!raw) return null;
+      if (article.sourceType === 'pdf') return raw;
+      if (article.sourceType === 'gdrive') {
+        const match = raw.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (match) return `https://drive.google.com/file/d/${match[1]}/preview`;
+        const idParam = raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (idParam) return `https://drive.google.com/file/d/${idParam[1]}/preview`;
+        return raw;
+      }
+      return null;
+    }
+
+    function renderFilters() {
+      const cats = ['ALL', ...Array.from(new Set(allArticles.map(a => (a.category || 'GENERAL').toUpperCase())))];
+      categoryFilters.innerHTML = cats.map(cat => {
+        const active = cat === activeCategory ? ' active' : '';
+        return `<button type="button" class="filter-pill${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+      }).join('');
+    }
+
+    function getFilteredArticles() {
+      const q = searchQuery.trim().toLowerCase();
+      return allArticles.filter(a => {
+        const catOk = activeCategory === 'ALL' || (a.category || 'GENERAL').toUpperCase() === activeCategory;
+        if (!catOk) return false;
+        if (!q) return true;
+        const hay = [
+          a.title, a.summary, a.category, a.sourceType, ...(a.tags || [])
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderGrid() {
+      const filtered = getFilteredArticles();
+      resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'PUBLICATION' : 'PUBLICATIONS'}${activeCategory !== 'ALL' ? ' · ' + activeCategory : ''}`;
+      if (!filtered.length) {
+        articlesGrid.innerHTML = `<div class="empty-state">No articles match your current filter. Try clearing the search or selecting <strong>ALL</strong>.</div>`;
+        return;
+      }
+      articlesGrid.innerHTML = filtered.map(a => {
+        const typeKey = (a.sourceType || 'article').toLowerCase();
+        const typeLabel = TYPE_LABELS[typeKey] || 'ARTICLE';
+        const cover = a.coverImage
+          ? `<img class="card-cover" src="${escapeHtml(a.coverImage)}" alt="${escapeHtml(a.title)}" loading="lazy" />`
+          : `<div class="card-cover-placeholder"><span>${escapeHtml(a.category || 'RESEARCH')}</span><span>${escapeHtml(typeLabel)}</span></div>`;
+        const tagsHtml = (a.tags || []).slice(0, 4).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+        return `
+          <article class="article-card" data-id="${escapeHtml(a.id)}" tabindex="0" role="button" aria-label="Read ${escapeHtml(a.title)}">
+            ${cover}
+            <div class="card-body">
+              <div class="card-top">
+                <span class="badge type-${escapeHtml(typeKey)}">${escapeHtml(typeLabel)}</span>
+                <span class="card-date">${escapeHtml(a.date || '')}</span>
+              </div>
+              <h2 class="card-title">${escapeHtml(a.title)}</h2>
+              <p class="card-summary">${escapeHtml(a.summary || '')}</p>
+              ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
+              <div class="card-footer">
+                <span>${escapeHtml(a.readTime || 'Read')}</span>
+                <span>Open Reader →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    const readerModal = document.getElementById('readerModal');
+    const readerScroll = document.getElementById('readerScroll');
+    const readerProgress = document.getElementById('readerProgress');
+    const readerBadge = document.getElementById('readerBadge');
+    const readerTitle = document.getElementById('readerTitle');
+    const readerMeta = document.getElementById('readerMeta');
+    const readerSourceSlot = document.getElementById('readerSourceSlot');
+    const readerContent = document.getElementById('readerContent');
+    const openSourceTopBtn = document.getElementById('openSourceTopBtn');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+
+    function openReader(articleId, updateUrl = true) {
+      const article = allArticles.find(a => a.id === articleId);
+      if (!article) return;
+      activeArticle = article;
+      const typeKey = (article.sourceType || 'article').toLowerCase();
+      const typeLabel = TYPE_LABELS[typeKey] || 'ARTICLE';
+
+      readerBadge.className = `badge type-${typeKey}`;
+      readerBadge.textContent = `${article.category || 'RESEARCH'} · ${typeLabel}`;
+      readerTitle.textContent = article.title;
+      readerMeta.innerHTML = [
+        article.author ? `<span>By ${escapeHtml(article.author)}</span>` : '',
+        article.date ? `<span>${escapeHtml(article.date)}</span>` : '',
+        article.readTime ? `<span>${escapeHtml(article.readTime)}</span>` : ''
+      ].filter(Boolean).join('');
+
+      if (article.sourceUrl) {
+        openSourceTopBtn.href = article.sourceUrl;
+        openSourceTopBtn.style.display = 'inline-flex';
+      } else {
+        openSourceTopBtn.style.display = 'none';
+      }
+
+      const embedUrl = toEmbedUrl(article);
+      if (embedUrl) {
+        readerSourceSlot.innerHTML = `
+          <div class="source-banner">
+            <span class="source-banner-text">Embedded ${escapeHtml(typeLabel)} preview below.</span>
+            <a class="btn-primary" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open / Download ↗</a>
+          </div>
+          <iframe class="embed-frame" src="${escapeHtml(embedUrl)}" title="${escapeHtml(article.title)}" loading="lazy"></iframe>
+        `;
+      } else if (article.sourceUrl) {
+        readerSourceSlot.innerHTML = `
+          <div class="source-banner">
+            <span class="source-banner-text">Originally published on ${escapeHtml(typeLabel)}.</span>
+            <a class="btn-primary" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="noopener noreferrer">Read on ${escapeHtml(typeLabel)} ↗</a>
+          </div>
+        `;
+      } else {
+        readerSourceSlot.innerHTML = '';
+      }
+
+      readerContent.innerHTML = article.contentHtml || (article.summary ? `<p>${escapeHtml(article.summary)}</p>` : '');
+      readerScroll.scrollTop = 0;
+      readerProgress.style.width = '0%';
+      readerModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('id', article.id);
+        window.history.replaceState({}, '', url);
+      }
+    }
+
+    function closeReader() {
+      readerModal.classList.remove('open');
+      document.body.style.overflow = '';
+      activeArticle = null;
+      const url = new URL(window.location.href);
+      url.searchParams.delete('id');
+      window.history.replaceState({}, '', url);
+    }
+
+    readerScroll.addEventListener('scroll', () => {
+      const max = readerScroll.scrollHeight - readerScroll.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (readerScroll.scrollTop / max) * 100)) : 100;
+      readerProgress.style.width = `${pct}%`;
+    });
+
+    copyLinkBtn.addEventListener('click', async () => {
+      if (!activeArticle) return;
+      const url = new URL(window.location.href);
+      url.searchParams.set('id', activeArticle.id);
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        copyLinkBtn.textContent = 'Copied!';
+        setTimeout(() => { copyLinkBtn.textContent = 'Copy Link'; }, 1600);
+      } catch {
+        prompt('Copy article link:', url.toString());
+      }
+    });
+
+    document.getElementById('closeReaderBtn').addEventListener('click', closeReader);
+    readerModal.addEventListener('click', e => { if (e.target === readerModal) closeReader(); });
+
+    categoryFilters.addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      activeCategory = btn.dataset.cat;
+      renderFilters();
+      renderGrid();
+    });
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    articlesGrid.addEventListener('click', e => {
+      const card = e.target.closest('[data-id]');
+      if (card) openReader(card.dataset.id);
+    });
+    articlesGrid.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('[data-id]');
+        if (card) {
+          e.preventDefault();
+          openReader(card.dataset.id);
+        }
+      }
+    });
+
+    // Builder Modal
+    const builderModal = document.getElementById('builderModal');
+    const jsonOutput = document.getElementById('jsonOutput');
+    document.getElementById('bDate').value = new Date().toISOString().slice(0, 10);
+
+    document.getElementById('openBuilderBtn').addEventListener('click', () => {
+      builderModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    function closeBuilder() {
+      builderModal.classList.remove('open');
+      if (!readerModal.classList.contains('open')) document.body.style.overflow = '';
+    }
+    document.getElementById('closeBuilderBtn').addEventListener('click', closeBuilder);
+    builderModal.addEventListener('click', e => { if (e.target === builderModal) closeBuilder(); });
+
+    document.getElementById('generateJsonBtn').addEventListener('click', () => {
+      const title = document.getElementById('bTitle').value.trim() || 'Untitled Article';
+      const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const rawContent = document.getElementById('bContent').value.trim();
+      const contentHtml = rawContent
+        ? (/<[a-z][\s\S]*>/i.test(rawContent)
+            ? rawContent
+            : rawContent.split(/\n{2,}/).map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join(''))
+        : '';
+      const entry = {
+        id,
+        title,
+        author: 'Abhay Thakur',
+        category: (document.getElementById('bCategory').value.trim() || 'RESEARCH').toUpperCase(),
+        date: document.getElementById('bDate').value || new Date().toISOString().slice(0, 10),
+        readTime: document.getElementById('bReadTime').value.trim() || '5 min read',
+        sourceType: document.getElementById('bType').value,
+        sourceUrl: document.getElementById('bSourceUrl').value.trim(),
+        coverImage: '',
+        tags: document.getElementById('bTags').value.split(',').map(s => s.trim()).filter(Boolean),
+        summary: document.getElementById('bSummary').value.trim(),
+        contentHtml
+      };
+      jsonOutput.textContent = JSON.stringify(entry, null, 2);
+      jsonOutput.style.display = 'block';
+    });
+
+    document.getElementById('copyJsonBtn').addEventListener('click', async () => {
+      if (!jsonOutput.textContent) document.getElementById('generateJsonBtn').click();
+      try {
+        await navigator.clipboard.writeText(jsonOutput.textContent);
+        const btn = document.getElementById('copyJsonBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy JSON'; }, 1600);
+      } catch {
+        alert('Select and copy the JSON box below.');
+      }
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (builderModal.classList.contains('open')) closeBuilder();
+        else if (readerModal.classList.contains('open')) closeReader();
+      }
+    });
+
+    async function loadArticles() {
+      try {
+        const res = await fetch('./articles.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allArticles = Array.isArray(data) ? data : (data.articles || []);
+        renderFilters();
+        renderGrid();
+        const deepLinkId = new URLSearchParams(window.location.search).get('id');
+        if (deepLinkId) openReader(deepLinkId, false);
+      } catch (err) {
+        resultsCount.textContent = 'LOAD ERROR';
+        articlesGrid.innerHTML = `<div class="empty-state">Could not load <code>articles.json</code> (${escapeHtml(err.message)}).</div>`;
+      }
+    }
+
+    loadArticles();
+  </script>
+</body>
+</html>
