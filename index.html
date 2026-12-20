@@ -698,7 +698,9 @@
       }
       .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
       .form-success { margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-family: var(--font-mono); font-size: 0.76rem; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.38); color: var(--accent-emerald); display: none; }
+      .form-success.error { background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.42); color: var(--accent-rose); }
       .form-success.show { display: block; }
+      .btn-primary:disabled { opacity: 0.65; cursor: wait; transform: none; }
       @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
 
       .footer { border-top: 1px solid var(--border); padding: 28px 0 36px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dark); }
@@ -924,11 +926,12 @@
             </div>
             <div class="glass-card contact-form-card">
               <form id="contactForm">
-                <div class="form-field"><label for="cname">NAME</label><input id="cname" type="text" required placeholder="Your name" /></div>
-                <div class="form-field"><label for="cemail">EMAIL ADDRESS</label><input id="cemail" type="email" required placeholder="you@domain.com" /></div>
-                <div class="form-field"><label for="cmsg">MESSAGE</label><textarea id="cmsg" rows="4" required placeholder="Tell me about the project, role, or idea..."></textarea></div>
-                <button type="submit" class="btn-primary">Send Message →</button>
-                <div class="form-success" id="formSuccess">Message saved locally! To receive real emails, wire Formspree or Web3Forms in contactForm handler.</div>
+                <input type="text" name="_honey" id="choney" style="display:none" tabindex="-1" autocomplete="off" />
+                <div class="form-field"><label for="cname">NAME</label><input id="cname" name="name" type="text" required placeholder="Your name" /></div>
+                <div class="form-field"><label for="cemail">EMAIL ADDRESS</label><input id="cemail" name="email" type="email" required placeholder="you@domain.com" /></div>
+                <div class="form-field"><label for="cmsg">MESSAGE</label><textarea id="cmsg" name="message" rows="4" required placeholder="Tell me about the project, role, or idea..."></textarea></div>
+                <button type="submit" class="btn-primary" id="contactSubmitBtn">Send Message →</button>
+                <div class="form-success" id="formSuccess"></div>
               </form>
             </div>
           </div>
@@ -1474,7 +1477,60 @@
       $('contactSocials').innerHTML = PORTFOLIO_DATA.socials.map(s => `<a href="${s.url}" ${s.url.startsWith('http') ? 'target="_blank" rel="noreferrer"' : ''} class="social-circle" aria-label="${s.label}" style="font-family:var(--font-mono);font-size:0.75rem;font-weight:600">${s.short}</a>`).join('');
       $('footerCopy').textContent = `© ${PORTFOLIO_DATA.year} ${PORTFOLIO_DATA.fullName}. All Rights Reserved.`;
       $('footerBuilt').textContent = `Built by ${PORTFOLIO_DATA.fullName}`;
-      $('contactForm').addEventListener('submit', (e) => { e.preventDefault(); $('formSuccess').classList.add('show'); e.target.reset(); });
+      $('contactForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const btn = $('contactSubmitBtn');
+        const box = $('formSuccess');
+        if ($('choney').value) return; // bot honeypot
+
+        const name = $('cname').value.trim();
+        const email = $('cemail').value.trim();
+        const message = $('cmsg').value.trim();
+        if (!name || !email || !message) return;
+
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        box.classList.remove('show', 'error');
+
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(PORTFOLIO_DATA.email)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              name,
+              email,
+              message,
+              _replyto: email,
+              _subject: `New Portfolio Enquiry from ${name}`,
+              _template: 'table',
+              _captcha: 'false'
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && String(data.success).toLowerCase() === 'true') {
+            box.textContent = `Message sent directly to ${PORTFOLIO_DATA.fullName}! Thank you for reaching out.`;
+            box.classList.add('show');
+            form.reset();
+            btn.textContent = 'Sent ✓';
+            setTimeout(() => { btn.textContent = 'Send Message →'; btn.disabled = false; }, 3000);
+            return;
+          }
+          if (data.message && data.message.toLowerCase().includes('activat')) {
+            box.textContent = `Almost done! Check ${PORTFOLIO_DATA.email} (and spam folder) and click "Activate Form" in the email from FormSubmit once to start receiving all enquiries.`;
+            box.classList.add('show');
+            btn.textContent = 'Activation Email Sent';
+            btn.disabled = false;
+            return;
+          }
+          throw new Error(data.message || 'Submission failed');
+        } catch (err) {
+          box.innerHTML = `Could not send automatically right now. Please email directly at <a href="mailto:${PORTFOLIO_DATA.email}" style="text-decoration:underline;color:inherit">${PORTFOLIO_DATA.email}</a>.`;
+          box.classList.add('show', 'error');
+          btn.textContent = 'Send Message →';
+          btn.disabled = false;
+        }
+      });
 
       // Cursor-tracking radial glow on glass cards
       document.addEventListener('mousemove', (e) => {
