@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fibonacci Retracement Tool Guide (50%–61.8% Golden Zone) | Abhay Thakur</title>
+  <meta name="description" content="Practical guide to the Fibonacci retracement tool on TradingView: learn the 1.618 golden ratio, 38.2%/50%/61.8% levels, and how to combine Fibonacci zones with supply and demand in uptrends and downtrends." />
+  <meta name="keywords" content="Fibonacci retracement tool, golden ratio 1.618, 61.8% Fibonacci level, supply and demand zones, TradingView Fibonacci guide, technical analysis" />
+  <meta name="author" content="Abhay Thakur" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://abhayexplorer.github.io/fibonacci-retracement-tool.html" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Abhay Thakur — Finance & Investment Research Portfolio" />
+  <meta property="og:title" content="Fibonacci Retracement Tool Guide (50%–61.8% Golden Zone) | Abhay Thakur" />
+  <meta property="og:description" content="Practical guide to the Fibonacci retracement tool on TradingView: learn the 1.618 golden ratio, 38.2%/50%/61.8% levels, and how to combine Fibonacci zones with supply and demand in uptrends and downtrends." />
+  <meta property="og:url" content="https://abhayexplorer.github.io/fibonacci-retracement-tool.html" />
+  <meta property="og:image" content="https://img-c.udemycdn.com/redactor/raw/article_lecture/2022-07-23_05-26-27-8f7fa40545100da9c9a769c90bc00f8e.jpg" />
+  <meta property="article:published_time" content="2026-12-20" />
+  <meta property="article:section" content="TECHNICAL ANALYSIS" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fibonacci Retracement Tool Guide (50%–61.8% Golden Zone) | Abhay Thakur" />
+  <meta name="twitter:description" content="Practical guide to the Fibonacci retracement tool on TradingView: learn the 1.618 golden ratio, 38.2%/50%/61.8% levels, and how to combine Fibonacci zones with supply and demand in uptrends and downtrends." />
+  <meta name="twitter:image" content="https://img-c.udemycdn.com/redactor/raw/article_lecture/2022-07-23_05-26-27-8f7fa40545100da9c9a769c90bc00f8e.jpg" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Introduction to the Fibonacci Retracement Tool","description":"Practical guide to the Fibonacci retracement tool on TradingView: learn the 1.618 golden ratio, 38.2%/50%/61.8% levels, and how to combine Fibonacci zones with supply and demand in uptrends and downtrends.","image":["https://img-c.udemycdn.com/redactor/raw/article_lecture/2022-07-23_05-26-27-8f7fa40545100da9c9a769c90bc00f8e.jpg"],"author":{"@type":"Person","name":"Abhay Thakur","url":"https://abhayexplorer.github.io"},"publisher":{"@type":"Person","name":"Abhay Thakur","url":"https://abhayexplorer.github.io"},"datePublished":"2026-12-20","dateModified":"2026-12-20","mainEntityOfPage":{"@type":"WebPage","@id":"https://abhayexplorer.github.io/fibonacci-retracement-tool.html"},"keywords":"Fibonacci, Golden Ratio, Supply & Demand, Technical Analysis"}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b10;
+      --bg-elevated: #0c121a;
+      --bg-card: rgba(12, 18, 26, 0.82);
+      --header-bg: rgba(7, 11, 16, 0.92);
+      --accent: #00d09c;
+      --accent-soft: rgba(0, 208, 156, 0.12);
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.12);
+      --accent-gradient: linear-gradient(135deg, #00d09c 0%, #059669 100%);
+      --text: #eef2f6;
+      --text-muted: #94a3b8;
+      --text-dark: #64748b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --border-hover: rgba(0, 208, 156, 0.5);
+      --grid-line: rgba(148, 163, 184, 0.05);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'DM Mono', ui-monospace, monospace;
+    }
+    html.light {
+      --bg: #f6f1e7;
+      --bg-elevated: #eee7d9;
+      --bg-card: rgba(255, 253, 249, 0.92);
+      --header-bg: rgba(246, 241, 231, 0.92);
+      --accent: #047857;
+      --accent-soft: rgba(4, 120, 87, 0.1);
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.1);
+      --accent-gradient: linear-gradient(135deg, #047857 0%, #065f46 100%);
+      --text: #16202a;
+      --text-muted: #475569;
+      --text-dark: #64748b;
+      --border: rgba(22, 32, 42, 0.12);
+      --border-strong: rgba(22, 32, 42, 0.22);
+      --border-hover: rgba(4, 120, 87, 0.5);
+      --grid-line: rgba(22, 32, 42, 0.05);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: var(--text);
+      line-height: 1.72;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    .read-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: var(--accent-gradient); z-index: 200;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--header-bg); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--font-mono); font-size: 0.88rem; letter-spacing: 0.08em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .brand-accent { color: var(--accent); font-weight: 700; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--bg-card); color: var(--text-muted);
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .nav-pill:hover { border-color: var(--border-hover); color: var(--text); }
+    main { max-width: 820px; margin: 0 auto; padding: 40px 24px 80px; }
+    .breadcrumbs {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+    .breadcrumbs a { color: var(--accent); }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 6px;
+      border: 1px solid var(--border-hover); background: var(--accent-soft); color: var(--accent);
+      font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em;
+    }
+    .article-meta {
+      display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 22px; margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);
+    }
+    .article-prose { font-size: 1.04rem; line-height: 1.8; }
+    .article-prose h2 {
+      font-family: var(--font-display); font-size: 1.48rem; line-height: 1.28;
+      margin: 2em 0 0.7em; padding-left: 12px; border-left: 3px solid var(--accent); color: var(--text);
+    }
+    .article-prose p { margin: 0 0 1.15em; color: var(--text-muted); }
+    .article-prose strong { color: var(--text); }
+    .article-prose em { color: var(--gold); }
+    .article-prose ul, .article-prose ol { padding-left: 1.4em; color: var(--text-muted); margin-bottom: 1.2em; }
+    .article-prose li { margin-bottom: 0.45em; }
+    .article-prose figure {
+      margin: 1.5em 0 1.8em; padding: 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-card);
+    }
+    .article-prose figure img { margin: 0 auto; border-radius: 6px; max-height: 540px; object-fit: contain; }
+    .article-prose figcaption {
+      margin-top: 8px; text-align: center;
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-dark);
+    }
+    .article-prose blockquote {
+      margin: 1.6em 0; padding: 14px 18px; border-left: 3px solid var(--gold);
+      background: var(--gold-soft); border-radius: 0 8px 8px 0; color: var(--text);
+    }
+    .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .tag {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border-strong);
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+    }
+    .related-card {
+      margin-top: 36px; padding: 20px 22px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--bg-card);
+      display: flex; flex-direction: column; gap: 6px; transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .related-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+    .related-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+    .related-title { font-family: var(--font-display); font-size: 1.2rem; color: var(--text); }
+    .related-summary { font-size: 0.9rem; color: var(--text-muted); }
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 24px; text-align: center;
+      font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dark);
+    }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 14px; }
+      main { padding: 28px 16px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand"><span><span class="brand-accent">AT</span> // ABHAY.IN</span></a>
+      <div class="nav-actions">
+        <a href="./index.html" class="nav-pill">Home</a>
+        <a href="./articles.html" class="nav-pill">All Articles</a>
+        <button type="button" class="nav-pill" id="copyLinkBtn">Copy Link</button>
+        <button type="button" class="nav-pill" id="themeToggle">☀ Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="./index.html">Home</a> <span>/</span>
+      <a href="./articles.html">Articles</a> <span>/</span>
+      <span>Introduction to the Fibonacci Retracement Tool</span>
+    </nav>
+
+    <article>
+      <span class="badge">TECHNICAL ANALYSIS</span>
+      <h1>Introduction to the Fibonacci Retracement Tool</h1>
+      <div class="article-meta">
+        <span>By Abhay Thakur</span>
+        <time datetime="2026-12-20">2026-12-20</time>
+        <span>6 min read</span>
+      </div>
+
+      <div class="article-prose">
+        <p>In this guide, you will learn how to identify supply and demand zones that align with the <strong>61.8% golden ratio</strong> — combining the Fibonacci retracement tool with institutional supply and demand analysis and zone stacking.</p>
+
+<p>Before diving into the Fibonacci tool, make sure you are comfortable opening your charts and locating institutional levels (supply and demand zones), drawing them cleanly, and evaluating each zone's strength. Without being able to locate those zones accurately, it becomes much harder to spot the golden ones.</p>
+
+<h2>The Golden Ratio (1.618) in Nature &amp; Markets</h2>
+<p>Have you heard of the <em>golden ratio</em>? It is a unique number — roughly <strong>1.618</strong> — popularized by mathematician Leonardo Fibonacci. It appears repeatedly in geometry, art, architecture, and nature (from beehive ratios to opposing spirals of seeds in sunflowers).</p>
+<p>Financial markets reflect human psychology and collective behavior, so traders often watch the same mathematical proportions on price charts to anticipate potential turning points.</p>
+
+<p>When analyzing financial markets, this golden ratio is commonly mapped into three key retracement percentages: <strong>38.2%</strong>, <strong>50%</strong>, and <strong>61.8%</strong>. You don't need to calculate them manually — you simply use the <em>Fibonacci Retracement</em> tool. After identifying a clear impulsive high and low, horizontal lines mark 100%, 61.8%, 50%, 38.2%, and 0%. Following a strong up or down move, new support or resistance areas frequently react around these lines.</p>
+
+<figure>
+  <img src="https://img-c.udemycdn.com/redactor/raw/article_lecture/2022-07-23_05-26-27-8f7fa40545100da9c9a769c90bc00f8e.jpg" alt="Market reacting to Fibonacci retracement levels" loading="lazy" />
+  <figcaption>Example of market retracements reacting at 50%, 38.2%, and 61.8% Fibonacci levels</figcaption>
+</figure>
+
+<p>Rather than trading every single ratio blindly, the goal is to locate strong supply and demand zones that overlap with the <strong>50% to 61.8%</strong> golden zone — combining mathematical retracement ratios with institutional price levels.</p>
+
+<h2>What Is the Fibonacci Retracement Tool?</h2>
+<p>The Fibonacci retracement tool is <strong>not an indicator</strong>; it is simply a measurement tool for projecting potential price retracement levels.</p>
+<p>On TradingView, click the arrow on the third icon on the left-hand drawing toolbar to open the Gann &amp; Fibonacci tools menu, then select <strong>Fib Retracement</strong>:</p>
+
+<figure>
+  <img src="https://img-c.udemycdn.com/redactor/raw/article_lecture/2022-07-23_05-26-27-6f9d8733e827bcfb14fd8eede429806b.jpg" alt="Locating the Fibonacci tool on TradingView" loading="lazy" />
+  <figcaption>Locating the Fibonacci toolbar menu on TradingView</figcaption>
+</figure>
+
+<figure>
+  <img src="https://img-c.udemycdn.com/redactor/raw/article_lecture/2022-07-23_05-26-27-22212daea2c65039cf386fca3369791a.jpg" alt="Selecting Fib Retracement in TradingView" loading="lazy" />
+  <figcaption>Selecting the Fibonacci Retracement tool</figcaption>
+</figure>
+
+<h2>How to Draw Fibonacci Retracement Levels</h2>
+<p>To draw Fibonacci levels properly, first identify the <strong>impulsive move</strong> and the start of the <strong>corrective move</strong> in either an uptrend or a downtrend:</p>
+<ol>
+  <li>Activate the <strong>Fib Retracement</strong> tool on your TradingView chart.</li>
+  <li>Click at the <strong>start of the impulsive move</strong> and drag all the way to the <strong>end of the impulsive move</strong> (where the corrective pullback begins).</li>
+</ol>
+<p>If drawn correctly, the starting point will display <strong>100%</strong>, followed by <strong>61.8%</strong>, <strong>50%</strong>, and <strong>0%</strong> at the end of the move. You can update your default TradingView Fib Retracement settings to match the clean configuration below:</p>
+
+<figure>
+  <img src="https://img-c.udemycdn.com/redactor/raw/article_lecture/2022-07-23_05-26-28-30c527081be8867e87a7434374d09f9f.jpg" alt="Recommended Fibonacci Retracement settings" loading="lazy" />
+  <figcaption>Recommended Fibonacci Retracement tool settings</figcaption>
+</figure>
+
+<h2>Downtrend Example</h2>
+<figure>
+  <img src="https://img-c.udemycdn.com/redactor/raw/article_lecture/2022-07-23_05-26-28-6e92fec4ba05a90a70ecb88f787fabd9.jpg" alt="Fibonacci Retracement in a downtrend market" loading="lazy" />
+  <figcaption>Drawing Fibonacci Retracement from the start to the end of a bearish impulsive move</figcaption>
+</figure>
+<p>In a downtrend, anchor the Fibonacci tool from the start (high) to the end (low) of the impulsive move. Notice how the market begins reacting as price retraces into the <strong>50%–61.8%</strong> area. Keep in mind that brief fake-outs happen frequently around these zones as price sweeps liquidity before continuing downward.</p>
+
+<h2>Uptrend Example</h2>
+<figure>
+  <img src="https://img-c.udemycdn.com/redactor/raw/article_lecture/2022-07-23_05-26-28-8a3c28c906e69cabe4f1f85c0ed64d6c.jpg" alt="Fibonacci Retracement in an uptrend market" loading="lazy" />
+  <figcaption>Drawing Fibonacci Retracement from the start to the end of a bullish impulsive move</figcaption>
+</figure>
+<p>In an uptrend, drag the Fibonacci tool from the start (bottom) to the end (top) of the impulsive wave. You will see <strong>100%</strong> at the swing low, <strong>61.8%</strong> and <strong>50%</strong> in the golden retracement area, and <strong>0%</strong> at the swing high. Focus first on drawing these anchor points accurately so you can reliably align them with high-probability supply and demand zones.</p>
+
+<blockquote>
+  <strong>Key Takeaway:</strong> Combine the Fibonacci golden zone (50%–61.8%) with <em>supply and demand zones, multi-timeframe zone confluence (stacking), and a top-down approach</em> rather than relying on retracement lines alone.
+</blockquote>
+      </div>
+
+      <div class="tags-row">
+        <span class="tag">#Fibonacci</span><span class="tag">#Golden Ratio</span><span class="tag">#Supply &amp; Demand</span><span class="tag">#Technical Analysis</span>
+      </div>
+    </article>
+
+    
+    <a class="related-card" href="./japanese-candlestick-patterns.html">
+      <span class="related-label">Next Article →</span>
+      <span class="related-title">12 Essential Japanese Candlestick Patterns</span>
+      <span class="related-summary">A practical breakdown of 12 key Japanese candlestick patterns — from Doji, Marubozu, and Spinning Top to Engulfing, Harami, Hammer, Morning Star, Evening Star, Hanging Man, and Shooting Star.</span>
+    </a>
+  </main>
+
+  <footer>
+    © 2026 <a href="./index.html">Abhay Thakur</a> · <a href="./articles.html">Browse All Articles &amp; Research Notes</a>
+  </footer>
+
+  <script>
+    (function () {
+      var KEY = 'abhay_portfolio_theme';
+      var btn = document.getElementById('themeToggle');
+      function apply(m) {
+        var light = m === 'light';
+        document.documentElement.classList.toggle('light', light);
+        btn.textContent = light ? '☾ Dark' : '☀ Light';
+      }
+      apply(localStorage.getItem(KEY) === 'light' ? 'light' : 'dark');
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.classList.contains('light') ? 'dark' : 'light';
+        localStorage.setItem(KEY, next);
+        apply(next);
+      });
+      var bar = document.getElementById('readProgress');
+      window.addEventListener('scroll', function () {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0) + '%';
+      }, { passive: true });
+      var copyBtn = document.getElementById('copyLinkBtn');
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(window.location.href).then(function () {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = 'Copy Link'; }, 1600);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

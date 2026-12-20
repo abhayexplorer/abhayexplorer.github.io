@@ -29,7 +29,6 @@
   }
 
   function injectNavLinks() {
-    // 1. Desktop top navigation bar
     var desktopNav = document.getElementById('desktopNav');
     if (desktopNav && !desktopNav.querySelector('a[href="./articles.html"]')) {
       var link = document.createElement('a');
@@ -42,7 +41,6 @@
       else desktopNav.appendChild(link);
     }
 
-    // 2. Mobile menu drawer
     var mobileMenu = document.getElementById('mobileMenu');
     if (mobileMenu && !mobileMenu.querySelector('a[href="./articles.html"]')) {
       var mLink = document.createElement('a');
@@ -54,7 +52,6 @@
       else mobileMenu.appendChild(mLink);
     }
 
-    // 3. Floating section dock
     var dock = document.getElementById('sectionDock');
     if (dock && !dock.querySelector('a[href="./articles.html"]')) {
       var dLink = document.createElement('a');
@@ -115,7 +112,7 @@
           var cover = a.coverImage
             ? '<img class="home-article-cover" src="' + escapeHtml(a.coverImage) + '" alt="' + escapeHtml(a.title) + '" loading="lazy" />'
             : '';
-          var href = './articles.html?id=' + encodeURIComponent(a.id);
+          var href = a.pageUrl ? escapeHtml(a.pageUrl) : ('./articles.html?id=' + encodeURIComponent(a.id));
           return (
             '<a class="home-article-card glass-card" href="' + href + '" data-interactive="true">' +
               cover +
@@ -135,9 +132,7 @@
           );
         }).join('');
       })
-      .catch(function () {
-        // Leave the Open Articles Desk button visible even if preview fetch fails
-      });
+      .catch(function () {});
   }
 
   function syncTheme() {
@@ -155,9 +150,7 @@
       if (localStorage.getItem(THEME_KEY) === 'light') {
         document.documentElement.classList.add('light');
       }
-    } catch (e) {
-      // Ignore storage access errors
-    }
+    } catch (e) {}
   }
 
   function init() {
