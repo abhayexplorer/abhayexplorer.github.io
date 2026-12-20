@@ -504,17 +504,51 @@
       .filter-pill:hover { border-color: var(--border-hover); color: var(--text); }
       .filter-pill.active { background: var(--accent-gradient); border-color: transparent; color: #fff; box-shadow: 0 6px 20px -4px var(--accent-glow); }
 
-      .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(190px, auto); gap: 18px; }
-      .gallery-card { position: relative; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; cursor: pointer; text-align: left; }
-      .gallery-card.featured { grid-column: span 2; grid-row: span 2; min-height: 360px; }
-      .gallery-card.wide { grid-column: span 2; min-height: 240px; }
+      .gallery-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+      .gallery-grid.is-filtered { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+      .gallery-card {
+        position: relative; grid-column: span 2; height: 265px;
+        display: flex; flex-direction: column; justify-content: flex-end;
+        cursor: pointer; text-align: left;
+      }
+      .gallery-card.featured { grid-column: span 3; height: 320px; }
+      .gallery-grid.is-filtered .gallery-card,
+      .gallery-grid.is-filtered .gallery-card.featured { grid-column: auto; height: 300px; }
+      .gallery-card.video-card { border-color: rgba(168, 85, 247, 0.38); }
+      .gallery-card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+      .gallery-card:hover .gallery-card-img { transform: scale(1.06); }
+      .gallery-card-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 5, 8, 0.14) 0%, rgba(5, 5, 8, 0.52) 52%, rgba(5, 5, 8, 0.94) 100%); z-index: 1; }
+      .gallery-card-body { position: relative; z-index: 2; padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 5px; }
+      .gallery-badge {
+        position: absolute; top: 14px; left: 14px; z-index: 2; font-family: var(--font-mono); font-size: 0.62rem;
+        letter-spacing: 0.12em; color: #f8fafc; background: rgba(5, 5, 8, 0.72);
+        border: 1px solid rgba(168, 85, 247, 0.45); padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(8px);
+      }
+      .gallery-play-center {
+        position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
+        width: 52px; height: 52px; border-radius: 50%;
+        background: rgba(168, 85, 247, 0.28); border: 1.5px solid rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(10px); color: #fff; display: grid; place-items: center;
+        font-size: 1.15rem; padding-left: 3px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        transition: transform 0.25s ease, background-color 0.25s ease;
+      }
+      .gallery-card:hover .gallery-play-center { transform: translate(-50%, -50%) scale(1.1); background: var(--accent); border-color: transparent; }
+      .gallery-meta {
+        font-family: var(--font-mono); font-size: 0.63rem; letter-spacing: 0.12em; color: #c084fc;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .gallery-title { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; color: #f8fafc; line-height: 1.2; }
+      .gallery-card.featured .gallery-title { font-size: 1.4rem; }
+      .gallery-sub { font-size: 0.82rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .gallery-play-pill {
-        position: absolute; top: 16px; right: 16px; z-index: 2;
-        font-family: var(--font-mono); font-size: 0.64rem; font-weight: 500;
+        position: absolute; top: 14px; right: 14px; z-index: 2;
+        font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500;
         letter-spacing: 0.1em; color: #fff; background: var(--accent-gradient);
-        padding: 5px 11px; border-radius: 999px; box-shadow: 0 6px 18px var(--accent-glow);
+        padding: 4px 10px; border-radius: 999px; box-shadow: 0 6px 18px var(--accent-glow);
         display: inline-flex; align-items: center; gap: 5px;
       }
+      /* Custom horizontal video player inside lightbox (hides rotated native bar) */
       .modal-video-wrap {
         position: relative; width: 100%; aspect-ratio: 16 / 9;
         background: #050508; overflow: hidden; display: none;
@@ -523,7 +557,7 @@
       .modal-video-wrap.active { display: flex; }
       .modal-video-wrap video {
         max-width: 100%; max-height: 100%; background: #000;
-        transition: transform 0.3s ease;
+        cursor: pointer; transition: transform 0.3s ease;
       }
       .modal-video-wrap video.rot-m90 {
         width: 56.25%; height: 177.77%; max-width: none; max-height: none;
@@ -536,6 +570,19 @@
       .modal-video-wrap video.rot-180 {
         width: 100%; height: 100%; transform: rotate(180deg);
       }
+      .custom-vid-controls {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+        display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+        background: linear-gradient(180deg, transparent, rgba(5, 5, 8, 0.92));
+      }
+      .cv-btn {
+        width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #fff; display: grid; place-items: center; font-size: 0.85rem;
+      }
+      .cv-btn:hover { background: var(--accent); border-color: var(--accent); }
+      .cv-seek { flex: 1; accent-color: #a855f7; height: 4px; cursor: pointer; }
+      .cv-time { font-family: var(--font-mono); font-size: 0.7rem; color: #e2e8f0; min-width: 72px; text-align: right; }
       .modal-rotate-btn {
         font-family: var(--font-mono); font-size: 0.68rem; padding: 5px 10px;
         border-radius: 8px; border: 1px solid var(--border-strong); color: var(--text-muted);
@@ -543,21 +590,14 @@
       }
       .modal-rotate-btn.show { display: inline-flex; align-items: center; gap: 4px; }
       .modal-rotate-btn:hover { border-color: var(--accent); color: var(--accent); }
-      .gallery-card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-      .gallery-card:hover .gallery-card-img { transform: scale(1.06); }
-      .gallery-card-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 5, 8, 0.12) 0%, rgba(5, 5, 8, 0.88) 100%); z-index: 1; }
-      .gallery-card-body { position: relative; z-index: 2; padding: 22px; display: flex; flex-direction: column; gap: 6px; }
-      .gallery-badge {
-        position: absolute; top: 16px; left: 16px; z-index: 2; font-family: var(--font-mono); font-size: 0.64rem;
-        letter-spacing: 0.12em; color: #f8fafc; background: rgba(5, 5, 8, 0.72);
-        border: 1px solid rgba(168, 85, 247, 0.45); padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(8px);
+      @media (max-width: 960px) {
+        .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        .gallery-card, .gallery-card.featured { grid-column: span 1; height: 250px; }
       }
-      .gallery-meta { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.12em; color: #c084fc; }
-      .gallery-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: #f8fafc; }
-      .gallery-card.featured .gallery-title { font-size: 1.45rem; }
-      .gallery-sub { font-size: 0.84rem; color: #cbd5e1; }
-      @media (max-width: 960px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } .gallery-card.featured { grid-column: span 2; grid-row: span 1; min-height: 280px; } }
-      @media (max-width: 580px) { .gallery-grid { grid-template-columns: 1fr; } .gallery-card.featured, .gallery-card.wide { grid-column: span 1; } }
+      @media (max-width: 600px) {
+        .gallery-grid { grid-template-columns: 1fr; }
+        .gallery-card, .gallery-card.featured { grid-column: span 1; height: 235px; }
+      }
 
       /* Modal */
       .modal-backdrop { position: fixed; inset: 0; background: rgba(4, 4, 8, 0.84); backdrop-filter: blur(12px); z-index: 1500; display: none; place-items: center; padding: 20px; }
@@ -910,7 +950,13 @@
           <button class="modal-nav-btn next" id="modalNext" aria-label="Next photo">›</button>
         </div>
         <div class="modal-video-wrap" id="modalVideoWrap">
-          <video id="modalVideo" controls playsinline muted preload="metadata"></video>
+          <video id="modalVideo" playsinline muted preload="metadata"></video>
+          <div class="custom-vid-controls" id="customVidControls">
+            <button type="button" class="cv-btn" id="cvPlayBtn" aria-label="Play or pause">▶</button>
+            <input type="range" class="cv-seek" id="cvSeek" min="0" max="100" value="0" step="0.1" aria-label="Seek" />
+            <span class="cv-time" id="cvTime">0:00 / 0:00</span>
+            <button type="button" class="cv-btn" id="cvMuteBtn" aria-label="Mute or unmute">🔇</button>
+          </div>
         </div>
         <div class="modal-body">
           <div class="modal-thumbs" id="modalThumbs"></div>
@@ -1070,29 +1116,29 @@
           },
           {
             id: 'bhu-cfa', badge: 'ACADEMICS #01', category: 'speaking', featured: false,
-            title: 'BHU Top 10% & CFA Level I Prep', subtitle: 'Banaras Hindu University · Business Administration',
-            meta: 'FINANCIAL MGMT · CORPORATE FINANCE',
+            title: 'BHU Top 10% & CFA L1 Prep', subtitle: 'Banaras Hindu University · BBA',
+            meta: 'CORP FINANCE · STRATEGY',
             role: 'Undergraduate Scholar', platform: 'Banaras Hindu University', venue: 'Varanasi / Delhi',
             details: 'Ranked in the Top 10% of the class with core coursework in Financial Management, Corporate Finance, Investment Analysis, and Business Strategy — currently preparing for the CFA Level I examination.',
             images: [{ src: IMG_SUMMIT, caption: 'Corporate finance & CFA Level I exam preparation focus.' }]
           },
           {
             id: 'elearnmarkets-suite', badge: 'CERTIFIED #04', category: 'research', featured: false,
-            title: '4× Elearnmarkets Credentials', subtitle: 'Taxation, Planning, Mutual Funds & TA',
-            meta: 'VERIFIED CREDENTIALS · 2022–2025',
+            title: '4× Elearnmarkets Certs', subtitle: 'Taxation, Planning, MF & TA',
+            meta: 'VERIFIED · 2022–2025',
             role: 'Finance Learner', platform: 'Elearnmarkets & LinkedIn', venue: 'Online Credentials',
             details: 'Completed verified certifications in Insurance & Taxation (Jun 2025), Financial Planning (May 2025), Mutual Funds (Aug 2022), and Technical Analysis (Jan 2022), plus Financial Modeling, Derivatives & Wealth Management in 2026.',
             images: [{ src: IMG_DESK, caption: 'Technical analysis, mutual fund evaluation & wealth planning toolkit.' }]
           },
           {
-            id: 'muay-thai-2022', badge: 'BEYOND FINANCE', category: 'events', featured: false, wide: true,
-            title: 'Muay Thai Boxing — Delhi 2022', subtitle: 'Lalit vs Abhay · Competitive Bout Highlight',
-            meta: 'ATHLETICS · DELHI, INDIA · 2022 · CLICK TO WATCH',
+            id: 'muay-thai-2022', badge: 'BEYOND FINANCE', category: 'events', featured: false,
+            title: 'Muay Thai Boxing — 2022', subtitle: 'Lalit vs Abhay · Delhi Bout',
+            meta: 'DELHI · 2022 · VIDEO',
             role: 'Competitor (Red Corner)', platform: 'Muay Thai Boxing', venue: 'Delhi, India',
             details: 'Stepping into the ring taught composure under pressure, disciplined preparation, and resilience — the exact same mindset I bring to financial analysis, high-stakes deal evaluation, and continuous growth.',
             videoSrc: './muay-thai-2022.mp4',
             videoRotation: 'rot-m90',
-            images: [{ src: IMG_MUAY_THAI, caption: '2022 Muay Thai boxing bout highlight (muted by default — use player controls to unmute).' }]
+            images: [{ src: IMG_MUAY_THAI, caption: '2022 Muay Thai boxing bout highlight (muted by default — click the speaker icon to unmute).' }]
           }
         ],
         skillGroups: [
@@ -1224,14 +1270,30 @@
       function renderGallery() {
         $('galleryFilters').innerHTML = ['all', 'research', 'speaking', 'events'].map(cat => `<button class="filter-pill ${activeFilter === cat ? 'active' : ''}" data-cat="${cat}">${cat.toUpperCase()} (${counts[cat]})</button>`).join('');
         const list = activeFilter === 'all' ? PORTFOLIO_DATA.gallery : PORTFOLIO_DATA.gallery.filter(g => g.category === activeFilter);
-        $('galleryGrid').innerHTML = list.map(g => `<div class="glass-card gallery-card ${g.featured && activeFilter === 'all' ? 'featured' : ''} ${g.wide && activeFilter === 'all' ? 'wide' : ''}" data-gid="${g.id}" data-interactive="true"><img src="${g.images[0].src}" alt="${g.title}" class="gallery-card-img"/><div class="gallery-card-scrim"></div><span class="gallery-badge">${g.badge}</span>${g.videoSrc ? '<span class="gallery-play-pill">▶ WATCH VIDEO</span>' : ''}<div class="gallery-card-body"><span class="gallery-meta">${g.meta}</span><h3 class="gallery-title">${g.title}</h3><p class="gallery-sub">${g.subtitle}</p></div></div>`).join('');
+        const gridEl = $('galleryGrid');
+        gridEl.classList.toggle('is-filtered', activeFilter !== 'all');
+        gridEl.innerHTML = list.map(g => `<div class="glass-card gallery-card ${g.featured && activeFilter === 'all' ? 'featured' : ''} ${g.videoSrc ? 'video-card' : ''}" data-gid="${g.id}" data-interactive="true"><img src="${g.images[0].src}" alt="${g.title}" class="gallery-card-img"/><div class="gallery-card-scrim"></div><span class="gallery-badge">${g.badge}</span>${g.videoSrc ? '<span class="gallery-play-pill">▶ WATCH VIDEO</span><span class="gallery-play-center" aria-hidden="true">▶</span>' : ''}<div class="gallery-card-body"><span class="gallery-meta">${g.meta}</span><h3 class="gallery-title">${g.title}</h3><p class="gallery-sub">${g.subtitle}</p></div></div>`).join('');
       }
       renderGallery();
       const rotModes = ['', 'rot-m90', 'rot-90', 'rot-180'];
       let curRotIdx = 0;
+      const vidEl = $('modalVideo'), cvPlayBtn = $('cvPlayBtn'), cvMuteBtn = $('cvMuteBtn'), cvSeek = $('cvSeek'), cvTime = $('cvTime');
+      const fmtTime = (s) => { if (!isFinite(s)) return '0:00'; const m = Math.floor(s / 60), sec = Math.floor(s % 60); return `${m}:${String(sec).padStart(2, '0')}`; };
+      const togglePlay = () => { if (vidEl.paused) { vidEl.play().catch(() => {}); } else { vidEl.pause(); } };
+      cvPlayBtn.addEventListener('click', togglePlay);
+      vidEl.addEventListener('click', togglePlay);
+      vidEl.addEventListener('play', () => { cvPlayBtn.textContent = '⏸'; });
+      vidEl.addEventListener('pause', () => { cvPlayBtn.textContent = '▶'; });
+      vidEl.addEventListener('loadedmetadata', () => { cvTime.textContent = `0:00 / ${fmtTime(vidEl.duration)}`; });
+      vidEl.addEventListener('timeupdate', () => {
+        if (vidEl.duration) { cvSeek.value = (vidEl.currentTime / vidEl.duration) * 100; }
+        cvTime.textContent = `${fmtTime(vidEl.currentTime)} / ${fmtTime(vidEl.duration)}`;
+      });
+      cvSeek.addEventListener('input', () => { if (vidEl.duration) vidEl.currentTime = (cvSeek.value / 100) * vidEl.duration; });
+      cvMuteBtn.addEventListener('click', () => { vidEl.muted = !vidEl.muted; cvMuteBtn.textContent = vidEl.muted ? '🔇' : '🔊'; });
       $('modalRotateBtn').addEventListener('click', () => {
         curRotIdx = (curRotIdx + 1) % rotModes.length;
-        $('modalVideo').className = rotModes[curRotIdx];
+        vidEl.className = rotModes[curRotIdx];
       });
       $('galleryFilters').addEventListener('click', (e) => { const btn = e.target.closest('[data-cat]'); if (btn) { activeFilter = btn.dataset.cat; renderGallery(); } });
       function updateModal() {
@@ -1245,6 +1307,11 @@
         const vid = $('modalVideo');
         if (isVid) {
           vid.src = modalItem.videoSrc;
+          vid.muted = true;
+          cvMuteBtn.textContent = '🔇';
+          cvPlayBtn.textContent = '▶';
+          cvSeek.value = 0;
+          cvTime.textContent = '0:00 / 0:00';
           curRotIdx = Math.max(0, rotModes.indexOf(modalItem.videoRotation || ''));
           vid.className = rotModes[curRotIdx];
         } else {
